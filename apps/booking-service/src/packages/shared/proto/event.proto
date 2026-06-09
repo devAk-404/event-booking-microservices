@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package event;
+
+service EventService {
+
+  rpc GetEvent(
+    GetEventRequest
+  ) returns (
+    EventResponse
+  );
+
+  rpc GetSeat(
+    GetSeatRequest
+  ) returns (
+    SeatResponse
+  );
+
+  rpc GetSeatsByIds(
+    GetSeatsByIdsRequest
+  ) returns (
+    GetSeatsByIdsResponse
+  );
+
+  rpc ReserveSeat(
+    ReserveSeatRequest
+  ) returns (
+    SeatResponse
+  );
+
+  rpc ReleaseSeat(
+    ReleaseSeatRequest
+  ) returns (
+    SeatResponse
+  );
+
+  rpc ConfirmSeat(
+    ConfirmSeatRequest
+  ) returns (
+    SeatResponse
+  );
+}
+
+message GetEventRequest {
+  string eventId = 1;
+  string organizationId = 2;
+}
+
+message GetSeatRequest {
+  string seatId = 1;
+  string eventId = 2;
+}
+
+message GetSeatsByIdsRequest {
+  repeated string seatIds = 1;
+}
+
+message ReserveSeatRequest {
+  string seatId = 1;
+  string eventId = 2;
+}
+
+message ReleaseSeatRequest {
+  string seatId = 1;
+  string eventId = 2;
+}
+
+message ConfirmSeatRequest {
+  string seatId = 1;
+  string eventId = 2;
+}
+
+message EventResponse {
+  string id = 1;
+  string organizationId = 2;
+  string title = 3;
+  string status = 4;
+  int32 availableSeats = 5;
+}
+
+message SeatResponse {
+  string id = 1;
+  string eventId = 2;
+  string seatNumber = 3;
+  string status = 4;
+}
+
+message SeatInfo {
+  string id = 1;
+  string seatNumber = 2;
+}
+
+message GetSeatsByIdsResponse {
+  repeated SeatInfo seats = 1;
+}

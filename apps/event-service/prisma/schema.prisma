@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  COMPLETED
+  CANCELLED
+}
+
+enum SeatStatus {
+  AVAILABLE
+  RESERVED
+  BOOKED
+}
+
+enum EventAction {
+  EVENT_CREATED
+  EVENT_UPDATED
+  EVENT_PUBLISHED
+  EVENT_CANCELLED
+  EVENT_COMPLETED
+}
+
+model Event {
+  id String @id @default(uuid())
+
+  organizationId String
+
+  title       String
+  description String?
+
+  venue String
+
+  startDate DateTime
+  endDate   DateTime
+
+  totalSeats     Int
+  availableSeats Int
+
+  status EventStatus @default(DRAFT)
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  seats      Seat[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([startDate])
+  @@index([isDeleted])
+}
+
+model Seat {
+  id String @id @default(uuid())
+
+  eventId String
+
+  seatNumber String
+
+  status SeatStatus @default(AVAILABLE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, seatNumber])
+  @@index([eventId])
+  @@index([status])
+}

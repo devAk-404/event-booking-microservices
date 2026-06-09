@@ -1,0 +1,17 @@
+{
+  "name": "@event-booking/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "files": [
+    "dist",
+    "src/proto"
+  ],
+  "dependencies": {
+    "amqplib": "^0.10.8",
+    "pino": "^10.3.1"
+  }
+}

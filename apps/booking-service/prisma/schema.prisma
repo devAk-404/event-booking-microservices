@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  REQUESTED
+  RESERVED
+  CONFIRMED
+  CANCELLED
+}
+
+model Booking {
+  id String @id @default(uuid())
+
+  organizationId String
+
+  userId String
+
+  eventId String
+
+  eventTitle String @default("")
+
+  seatId String
+
+  status BookingStatus @default(CONFIRMED)
+
+  bookedAt DateTime @default(now())
+
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([eventId])
+  @@index([organizationId])
+}

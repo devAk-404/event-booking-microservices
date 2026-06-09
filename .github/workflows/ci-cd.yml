@@ -1,0 +1,485 @@
+name: CI-CD
+
+on:
+push:
+branches:
+- main
+- develop
+
+pull_request:
+branches:
+- main
+- develop
+
+jobs:
+detect-changes:
+name: Detect Changed Services
+runs-on: ubuntu-latest
+
+```
+outputs:
+  auth: ${{ steps.filter.outputs.auth }}
+  booking: ${{ steps.filter.outputs.booking }}
+  event: ${{ steps.filter.outputs.event }}
+  notification: ${{ steps.filter.outputs.notification }}
+  audit: ${{ steps.filter.outputs.audit }}
+  gateway: ${{ steps.filter.outputs.gateway }}
+  frontend: ${{ steps.filter.outputs.frontend }}
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Detect Changed Paths
+    id: filter
+    uses: dorny/paths-filter@v3
+    with:
+      filters: |
+        auth:
+          - 'apps/auth-service/**'
+
+        booking:
+          - 'apps/booking-service/**'
+
+        event:
+          - 'apps/event-service/**'
+
+        notification:
+          - 'apps/notification-service/**'
+
+        audit:
+          - 'apps/audit-service/**'
+
+        gateway:
+          - 'apps/api-gateway/**'
+
+        frontend:
+          - 'apps/frontend/**'
+```
+
+lint:
+name: Lint
+runs-on: ubuntu-latest
+
+```
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Setup Node
+    uses: actions/setup-node@v4
+    with:
+      node-version: 22
+      cache: npm
+
+  - name: Install Dependencies
+    run: npm ci
+
+  - name: Run ESLint
+    run: npm run lint
+```
+
+#
+
+# Future Unit Testing Stage
+
+#
+
+# unit-tests:
+
+# needs: lint
+
+# runs-on: ubuntu-latest
+
+#
+
+# steps:
+
+# - uses: actions/checkout@v4
+
+#
+
+# - uses: actions/setup-node@v4
+
+# with:
+
+# node-version: 22
+
+#
+
+# - run: npm ci
+
+#
+
+# - name: Run Unit Tests
+
+# run: npm run test
+
+#
+
+#
+
+# Future Integration Testing Stage
+
+#
+
+# integration-tests:
+
+# needs: unit-tests
+
+# runs-on: ubuntu-latest
+
+#
+
+# services:
+
+# postgres:
+
+# image: postgres:16
+
+#
+
+# redis:
+
+# image: redis:7-alpine
+
+#
+
+# rabbitmq:
+
+# image: rabbitmq:3-management
+
+#
+
+# steps:
+
+# - uses: actions/checkout@v4
+
+#
+
+# - uses: actions/setup-node@v4
+
+# with:
+
+# node-version: 22
+
+#
+
+# - run: npm ci
+
+#
+
+# - name: Run Integration Tests
+
+# run: npm run test:integration
+
+#
+
+build-auth:
+name: Build Auth Service
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.auth == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/auth-service/Dockerfile \
+        -t auth-service:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        auth-service:${{ github.sha }} \
+        your-dockerhub-username/auth-service:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/auth-service:${{ github.sha }}
+```
+
+build-booking:
+name: Build Booking Service
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.booking == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/booking-service/Dockerfile \
+        -t booking-service:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        booking-service:${{ github.sha }} \
+        your-dockerhub-username/booking-service:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/booking-service:${{ github.sha }}
+```
+
+build-event:
+name: Build Event Service
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.event == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/event-service/Dockerfile \
+        -t event-service:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        event-service:${{ github.sha }} \
+        your-dockerhub-username/event-service:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/event-service:${{ github.sha }}
+```
+
+build-notification:
+name: Build Notification Service
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.notification == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/notification-service/Dockerfile \
+        -t notification-service:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        notification-service:${{ github.sha }} \
+        your-dockerhub-username/notification-service:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/notification-service:${{ github.sha }}
+```
+
+build-audit:
+name: Build Audit Service
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.audit == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/audit-service/Dockerfile \
+        -t audit-service:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        audit-service:${{ github.sha }} \
+        your-dockerhub-username/audit-service:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/audit-service:${{ github.sha }}
+```
+
+build-gateway:
+name: Build API Gateway
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.gateway == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/api-gateway/Dockerfile \
+        -t api-gateway:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        api-gateway:${{ github.sha }} \
+        your-dockerhub-username/api-gateway:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/api-gateway:${{ github.sha }}
+```
+
+build-frontend:
+name: Build Frontend
+needs:
+- detect-changes
+- lint
+if: needs.detect-changes.outputs.frontend == 'true'
+
+```
+runs-on: ubuntu-latest
+
+steps:
+  - uses: actions/checkout@v4
+
+  - name: Build Docker Image
+    run: |
+      docker build \
+        -f apps/frontend/Dockerfile \
+        -t frontend:${{ github.sha }} .
+
+  - name: Tag Docker Image
+    run: |
+      docker tag \
+        frontend:${{ github.sha }} \
+        your-dockerhub-username/frontend:${{ github.sha }}
+
+  - name: Docker Hub Login
+    uses: docker/login-action@v3
+    with:
+      username: ${{ secrets.DOCKER_USERNAME }}
+      password: ${{ secrets.DOCKER_PASSWORD }}
+
+  - name: Push Docker Image
+    run: |
+      docker push \
+        your-dockerhub-username/frontend:${{ github.sha }}
+```
+
+#
+
+# Future Production Deployment Stage
+
+#
+
+# deploy:
+
+# needs:
+
+# - build-auth
+
+# - build-booking
+
+# - build-event
+
+# - build-notification
+
+# - build-audit
+
+# - build-gateway
+
+# - build-frontend
+
+#
+
+# runs-on: self-hosted
+
+#
+
+# steps:
+
+# - uses: actions/checkout@v4
+
+#
+
+# - name: Pull Latest Images
+
+# run: docker compose pull
+
+#
+
+# - name: Deploy Containers
+
+# run: docker compose up -d
+
+#
+
+# - name: Cleanup Old Images
+
+# run: docker image prune -f
