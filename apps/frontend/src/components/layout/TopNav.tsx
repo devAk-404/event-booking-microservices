@@ -40,13 +40,24 @@ export function TopNav({ onMenu }: { onMenu: () => void }) {
           <Menu className="size-5" />
         </button>
 
-        <div className="relative hidden flex-1 sm:block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+        <div className="flex-1">
+          <div className="hidden sm:flex h-10 max-w-md items-center rounded-lg border border-slate-800 bg-slate-900 px-4">
+            <span className="mr-3 h-2 w-2 rounded-full bg-emerald-500" />
 
-          <input
-            className="h-10 w-full max-w-md rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-blue-500 dark:border-slate-800 dark:bg-slate-900"
-            placeholder="Search events, bookings, users"
-          />
+            <span className="truncate text-sm font-medium text-slate-200">
+              {user?.organization?.name || 'Platform Administration'}
+            </span>
+
+            <span className="ml-2 text-xs text-slate-500">
+              ({user?.role?.replace('_', ' ')})
+            </span>
+          </div>
+
+          <div className="sm:hidden">
+            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              {user?.organization?.name || 'Platform Admin'}
+            </p>
+          </div>
         </div>
 
         <div className="ml-auto flex items-center gap-2">

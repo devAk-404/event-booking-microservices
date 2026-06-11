@@ -3,7 +3,7 @@ import { redis } from '../infra/redis/redis';
 
 const router = Router();
 
-router.get('/health', async (req, res) => {
+router.get('/', async (req, res) => {
   const pong = await redis.ping();
 
   res.json({

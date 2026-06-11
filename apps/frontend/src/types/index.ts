@@ -17,6 +17,11 @@ export interface User {
   isActive?: boolean;
   createdAt?: string;
   updatedAt?: string;
+
+  organization?: {
+    id: string;
+    name: string;
+  };
 }
 
 export interface Seat {
@@ -205,9 +210,9 @@ export interface DashboardStats {
   bookingStats: BookingStats;
 }
 
-export interface SuperAdminDashboard extends DashboardStats {}
+export interface SuperAdminDashboard extends DashboardStats { }
 
-export interface OrganizationDashboard extends DashboardStats {}
+export interface OrganizationDashboard extends DashboardStats { }
 
 export interface OrganizationUser {
   id: string;

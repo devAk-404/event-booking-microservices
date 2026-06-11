@@ -9,6 +9,7 @@ export interface Env {
   JWT_SECRET: string;
   GRPC_PORT: number;
   REDIS_URL: string;
+  EVENT_SERVICE_GRPC_URL: string;
 }
 
 export const env: Env = {
@@ -20,4 +21,5 @@ export const env: Env = {
   JWT_SECRET: process.env.JWT_SECRET || 'super-secret',
   GRPC_PORT: Number(process.env.GRPC_PORT) || 6002,
   REDIS_URL: process.env.REDIS_URL || '',
+  EVENT_SERVICE_GRPC_URL: process.env.EVENT_SERVICE_GRPC_URL || 'localhost:5000'
 };
