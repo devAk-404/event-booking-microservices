@@ -162,11 +162,17 @@ export class AuthService {
 
     return {
       user: this.sanitizeUser(user),
-
       accessToken,
-
       refreshToken,
     };
+  }
+
+  async logout(refreshToken: string) {
+    await this.refreshTokenRepository.deleteByToken(refreshToken);
+
+    logger.info({
+      event: 'USER_LOGGED_OUT',
+    });
   }
 
   async getMe(userId: string) {

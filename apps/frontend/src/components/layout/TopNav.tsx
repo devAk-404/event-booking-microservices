@@ -41,22 +41,26 @@ export function TopNav({ onMenu }: { onMenu: () => void }) {
         </button>
 
         <div className="flex-1">
-          <div className="hidden sm:flex h-10 max-w-md items-center rounded-lg border border-slate-800 bg-slate-900 px-4">
+          <div className="hidden sm:flex h-10 max-w-md items-center rounded-lg border border-slate-200 bg-slate-100 px-4 dark:border-slate-800 dark:bg-slate-900">
             <span className="mr-3 h-2 w-2 rounded-full bg-emerald-500" />
 
-            <span className="truncate text-sm font-medium text-slate-200">
+            <span className="truncate text-sm font-medium text-slate-900 dark:text-slate-200">
               {user?.organization?.name || 'Platform Administration'}
             </span>
 
-            <span className="ml-2 text-xs text-slate-500">
+            <span className="ml-2 text-xs text-slate-600 dark:text-slate-500">
               ({user?.role?.replace('_', ' ')})
             </span>
           </div>
 
           <div className="sm:hidden">
-            <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-              {user?.organization?.name || 'Platform Admin'}
-            </p>
+            <div className="flex h-10 items-center rounded-lg border border-slate-200 bg-slate-100 px-3 dark:border-slate-800 dark:bg-slate-900">
+              <span className="mr-2 h-2 w-2 rounded-full bg-emerald-500" />
+
+              <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-200">
+                {user?.organization?.name || 'Platform Admin'}
+              </p>
+            </div>
           </div>
         </div>
 

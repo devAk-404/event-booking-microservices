@@ -5,11 +5,6 @@ import { AuthController } from '../controllers/auth.controller';
 
 import { validate } from '../middlewares/validate.middleware';
 import { authenticate } from '../middlewares/authenticate.middleware';
-import { authorize } from '../middlewares/authorize.middleware';
-import {
-  authRateLimiter,
-  loginRateLimiter,
-} from '../middlewares/rate-limit.middleware';
 
 import { registerSchema, loginSchema } from '../validators/auth.validator';
 
@@ -71,7 +66,6 @@ const authController = new AuthController();
  */
 router.post(
   '/register',
-  authRateLimiter,
   validate(registerSchema),
   authController.register
 );
@@ -109,7 +103,6 @@ router.post(
  */
 router.post(
   '/login',
-  loginRateLimiter,
   validate(loginSchema),
   authController.login
 );
@@ -160,31 +153,15 @@ router.post('/refresh', authController.refresh);
 
 /**
  * @swagger
- * /api/auth/admin-test:
- *   get:
- *     summary: Test Super Admin RBAC access
+ * /api/auth/logout:
+ *   post:
+ *     summary: Logout user
  *     tags:
  *       - Auth
- *     security:
- *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Accessible only by Super Admin
- *       401:
- *         description: Unauthorized
- *       403:
- *         description: Forbidden
+ *         description: Logged out successfully
  */
-router.get(
-  '/admin-test',
-  authenticate,
-  authorize([Role.SUPER_ADMIN]),
-  (_req, res) => {
-    res.status(200).json({
-      success: true,
-      message: 'Welcome Super Admin',
-    });
-  }
-);
+router.post('/logout', authenticate, authController.logout);
 
 export default router;

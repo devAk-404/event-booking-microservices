@@ -9,9 +9,8 @@ import authRoutes from './routes/auth.routes';
 import healthRoutes from './routes/health.routes';
 import swaggerUi from 'swagger-ui-express';
 import userRoutes from './routes/user.routes';
-
+import cookieParser from 'cookie-parser';
 import { swaggerSpec } from './config/swagger';
-
 import errorMiddleware from './middlewares/error.middleware';
 import organizationRoutes from './routes/organization.routes';
 
@@ -29,6 +28,7 @@ app.use(
 app.use(compression());
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(correlationMiddleware);
 app.use(httpLogger);

@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { io, Socket } from 'socket.io-client';
 import { toast } from 'sonner';
-import { tokenStorage } from '../utils/storage';
+import { authStore } from '../store/auth.store';
 
 let socket: Socket | null = null;
 
@@ -44,7 +44,7 @@ export function connectSocket(
       'http://localhost:3000',
     {
       auth: {
-        token: tokenStorage.get(),
+        token: authStore.getToken(),
       },
       transports: ['websocket'],
       autoConnect: true,

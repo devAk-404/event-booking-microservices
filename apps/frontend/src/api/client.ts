@@ -2,6 +2,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import type { ApiEnvelope, ApiErrorPayload } from '../types';
 import { clearSessionStorage, tokenStorage } from '../utils/storage';
+import { authStore } from '../store/auth.store';
 
 const REQUEST_CORRELATION_ID = 'x-request-correlation-id';
 
@@ -12,10 +13,11 @@ function createCorrelationId() {
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api',
   timeout: 12_000,
+  withCredentials: true,
 });
 
 apiClient.interceptors.request.use((config) => {
-  const token = tokenStorage.get();
+  const token = authStore.getToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -51,7 +53,7 @@ apiClient.interceptors.response.use(
     };
 
     if (status === 401) {
-      clearSessionStorage();
+      authStore.clear();
       toast.error(message || 'Session expired. Please sign in again.');
       if (!window.location.pathname.startsWith('/login')) {
         window.location.assign('/login');

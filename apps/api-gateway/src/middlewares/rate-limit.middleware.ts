@@ -3,11 +3,12 @@ import { Request, Response, NextFunction } from 'express';
 import { RateLimiterFactory } from '../infra/rate-limit/rate-limit.factory';
 
 export function createRateLimiter(options: {
+  prefix: string,
   points: number;
   duration: number;
   keyGenerator?: (req: Request) => string;
 }) {
-  const limiter = RateLimiterFactory.create(options.points, options.duration);
+  const limiter = RateLimiterFactory.create(options.prefix, options.points, options.duration);
 
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
